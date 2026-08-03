@@ -19,3 +19,5 @@ Fixed by:
 - Renaming `voice-kit` to `executive-cookbook-voice-kit` to adopt the CookBook naming convention (see README). `voice-kit` is now itself a redirect stub.
 
 This is the pattern every skill in this repo should follow: mechanism here, personal data in the owner's own project folder, never mixed.
+
+**README rewritten so it actually explains itself.** Added a direct opener stating what the repo is, a "Where to start" section pointing to the website for anyone who just wants to install a skill without touching git, and a "Where this works" section naming every supported platform (Claude/Claude Code, Codex, Gemini CLI, Antigravity, Copilot). Cleaned up a couple of decorative em dashes in SYNC.md's diagram along the way.
