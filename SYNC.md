@@ -4,7 +4,8 @@ How a skill moves from "I improved it on this computer" to "it's live on why57.c
 
 ```
 local skills (this computer, or any computer)
-        │  improve, calibrate, test
+        │  improve the SKILL.md mechanism
+        │  (calibrating your own data stops here, see Step 1)
         ▼
 this repo (GitHub): source of truth, forkable
         │  status changes here first
@@ -12,9 +13,14 @@ this repo (GitHub): source of truth, forkable
 why57.com/ai-execution-cookbook.html: the public breakdown + install path
 ```
 
-## Step 1: improve locally
+## Step 1: improve locally, and know which kind of change you're making
 
-Work on a skill wherever it lives day to day. Keep any owner-specific data (a voice corpus, a client list) out of the skill file itself, per the mechanism-only rule in the README.
+Two different things can happen while you're using a skill day to day, and only one of them syncs here:
+
+- **Calibrating your own voice, data, or preferences** (Calibration Mode, correcting a draft, growing your profile file) improves *your instance* of the skill. It writes to your own file, like `gera-voice-corpus.md`, and stops there. It never touches the skill's `SKILL.md` and never syncs to this repo, that data is yours, not the CookBook's.
+- **Improving the skill itself** means editing the mechanism in `SKILL.md`: a clearer instruction, a new section, a fixed bug, a step that would help anyone who forks this repo, not just you. This is the only kind of change that belongs in this repo.
+
+Before syncing anything, check which one actually happened. If the only thing that changed is your own profile file, there's nothing to push.
 
 ## Step 2: push to this repo, with a changelog entry
 
