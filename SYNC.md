@@ -6,10 +6,10 @@ How a skill moves from "I improved it on this computer" to "it's live on why57.c
 local skills (this computer, or any computer)
         │  improve, calibrate, test
         ▼
-this repo (GitHub) ── source of truth, forkable
+this repo (GitHub): source of truth, forkable
         │  status changes here first
         ▼
-why57.com/ai-execution-cookbook.html ── the public breakdown + install path
+why57.com/ai-execution-cookbook.html: the public breakdown + install path
 ```
 
 ## Step 1: improve locally

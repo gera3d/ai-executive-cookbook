@@ -1,22 +1,18 @@
 # AI Executive CookBook
 
-Source repo for the skills behind [The AI Executive CookBook](https://why57.com/ai-execution-cookbook.html) — a growing set of methods for getting useful work done with an AI you direct, one `SKILL.md` at a time.
+This is the source repo for [the AI Executive CookBook](https://why57.com/ai-execution-cookbook.html), a set of AI skills I actually use for real work.
 
-This repo is the source. The website is the human-readable breakdown, install path, and release list. Fork this repo to run any of these skills yourself; watch the website for which ones are actually ready to use.
+I run 57, a custom software company in Rohnert Park. Every skill here started as something I built for my own business or a client's, then got cleaned up enough to hand to someone else.
+
+## Where to start
+
+If you just want to try a skill, go straight to [why57.com/ai-execution-cookbook.html](https://why57.com/ai-execution-cookbook.html). Pick a skill marked "Available now." Copy the install instructions right off the page and paste them into your AI. You don't need this repo, git, or any setup for that.
+
+This repo is for people who want the source directly: fork it, read the full method, or watch it change over time.
 
 ## Naming convention
 
-Every skill in this repo is named `executive-cookbook-<name>` (e.g. `executive-cookbook-voice-kit`), so a cookbook skill stays distinguishable from an unrelated skill someone might already have installed under a shorter name. Only skills specific to this CookBook belong here.
-
-## The release rule
-
-A skill earns a place in this repo only once you can understand the job, inspect how it turns a source into an output, see the research behind the method, and judge the result.
-
-Every skill in this repo follows the same shape:
-
-- **Mechanism only.** No skill in this repo should contain any one person's private data, rules, or samples. If a skill needs owner-specific customization (a voice profile, a client list, calibration history), that data lives outside the repo, in the owner's own project folder, and gets read fresh each run. `skills/executive-cookbook-voice-kit/SKILL.md` is the reference example of this split.
-- **Review gates, not autonomy.** These skills organize material, find patterns, and draft. They don't send, publish, spend, or change account state without the owner's say-so.
-- **`SKILL.md` format**, compatible with Claude, Claude Code, OpenAI Codex, Gemini CLI, Google Antigravity, and GitHub Copilot. See the [platform compatibility note](https://why57.com/ai-execution-cookbook.html#where-to-use-them) on the website for how each one loads a skill folder.
+Every skill here is named `executive-cookbook-<name>`, so it won't collide with a plain "voice-kit" or "proof-library" you might already have from somewhere else. Only skills that are actually part of this CookBook belong in this repo.
 
 ## Status
 
@@ -24,20 +20,28 @@ Every skill in this repo follows the same shape:
 |---|---|---|
 | Voice Kit | Available now | [`skills/executive-cookbook-voice-kit`](skills/executive-cookbook-voice-kit) |
 
-Status here should always match the website. If they drift, the website is what gets corrected, not the other way around, this repo is upstream of it.
+This table should always match the website. If a skill says "Available now" on why57.com, it's ready here too. If it's not ready on the site, the code might exist in this repo, but treat it as unfinished until the site says otherwise.
 
-More skills (Proof Library, Secure Setup, and the ones "in development" on the site) will be added here, renamed to the `executive-cookbook-` prefix, as they're ready to publish as part of the CookBook rather than kept as general-purpose skills.
-
-## Using a skill
+## How to install a skill yourself
 
 1. Fork or clone this repo.
-2. Copy the folder for the skill you want, e.g. `skills/executive-cookbook-voice-kit`, into wherever your AI environment loads skills from.
-3. Point it at your own data. Skills that need owner-specific input (samples, corrections, a relationship list) will tell you where to put that file, usually in your own project folder, never inside the skill folder itself.
-4. Run it. Every skill's `SKILL.md` includes its own review gates and boundaries, read those before giving it real work.
+2. Copy the folder for the skill you want, `skills/executive-cookbook-voice-kit`, into wherever your AI environment loads skills from.
+3. Point it at your own data. A skill that needs your own input, a writing sample, a client list, will tell you exactly where that file goes. It never goes inside the skill folder itself.
+4. Run it. Read the skill's own review gates first, every skill here stops and asks before it sends, publishes, or spends anything on your behalf.
+
+## Where this works
+
+Every skill here is one plain `SKILL.md` file, no extra dependencies. That format works in Claude and Claude Code, OpenAI Codex, Gemini CLI, Google Antigravity, and GitHub Copilot. The [platform compatibility section](https://why57.com/ai-execution-cookbook.html#where-to-use-them) on the site links the exact docs for each one, and I re-check that list against the current official docs so it doesn't go stale.
+
+## What never goes in this repo
+
+- A skill loaded with someone's private data, samples, or corrections. That stays in the owner's own project folder, not in a skill file.
+- Credentials, API keys, `.env` files.
+- Anything specific to one client or company.
 
 ## Contributing back
 
-This repo currently tracks one person's working skills. If you fork it, improve a skill, and want to propose the change upstream, open a pull request against the specific `skills/<name>/SKILL.md` you changed. Keep it mechanism-only, no personal data, no hardcoded org names or credentials.
+This repo tracks my own working skills right now. If you fork it, improve one, and want to send the change back, open a pull request against the specific `skills/<name>/SKILL.md` you touched. Keep it mechanism-only: no personal data, no hardcoded org names, no credentials.
 
 ## Changelog
 
