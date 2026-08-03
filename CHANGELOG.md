@@ -1,0 +1,21 @@
+# Changelog
+
+All notable changes to the skills in this repo. One entry per sync from the local working copy.
+
+Format: date, which skill(s), what changed, why.
+
+## 2026-08-03
+
+**Repo created, scoped to one skill for now.** Started with just `executive-cookbook-voice-kit`, kept the repo narrow rather than syncing every skill on the local machine. More cookbook skills join here, renamed to the `executive-cookbook-` prefix, when they're specifically meant to be part of this CookBook.
+
+- Added: `executive-cookbook-voice-kit`
+
+**`executive-cookbook-voice-kit` reconciled from a personal fork back into a generic skill, then renamed.** Previously there were two versions: a generic `voice-kit` and a personal `my-voice-kit` that had accumulated one person's actual rules (em-dash ban, short-form formula, never-say list) directly inside the skill file. That blocked reuse, nobody else could install `my-voice-kit` without inheriting someone else's voice rules.
+
+Fixed by:
+- Merging `my-voice-kit`'s generally-useful mechanism (Calibration Mode: a repeatable Q&A loop for growing a voice profile) into the generic `voice-kit`, generalized so it names no one.
+- Moving every owner-specific rule, sample, and correction out of the skill and into a profile-file convention (`<owner>-voice-corpus.md`), documented in the skill's Section 2b.
+- Retiring `my-voice-kit` and its earlier duplicate `my-writing-style` to stubs that point to the shared skill.
+- Renaming `voice-kit` to `executive-cookbook-voice-kit` to adopt the CookBook naming convention (see README). `voice-kit` is now itself a redirect stub.
+
+This is the pattern every skill in this repo should follow: mechanism here, personal data in the owner's own project folder, never mixed.
