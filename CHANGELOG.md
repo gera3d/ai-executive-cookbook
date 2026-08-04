@@ -21,3 +21,12 @@ Fixed by:
 This is the pattern every skill in this repo should follow: mechanism here, personal data in the owner's own project folder, never mixed.
 
 **README rewritten so it actually explains itself.** Added a direct opener stating what the repo is, a "Where to start" section pointing to the website for anyone who just wants to install a skill without touching git, and a "Where this works" section naming every supported platform (Claude/Claude Code, Codex, Gemini CLI, Antigravity, Copilot). Cleaned up a couple of decorative em dashes in SYNC.md's diagram along the way.
+
+**`executive-cookbook-voice-kit`: default onboarding now offers to read past session history first.** New Section 1 ("Default onboarding") checks whether the environment can list/read the owner's own past local sessions and, if so, offers that as the fastest starting point instead of asking the owner to go find a sample elsewhere. The old source menu (YouTube link, posts, email, dictated Q&A) still exists as Section 1b, used when the owner declines or the tooling isn't available.
+
+Safeguards added alongside it, in Section 6 (Hold the boundary):
+- Show the owner the list of past session names before reading any content, so they can exclude any (a session touching a legal matter, health, finances, or another person's private situation).
+- Extract only the owner's own turns, never the assistant's, never a third party's words that happen to appear inside a transcript.
+- Flag that this register (typed instructions to an AI) tends to run more casual and typo-heavy than external writing, so it doesn't get mistaken for outward-facing vocabulary.
+
+Calibration Mode's role is now explicit: it's the "fill in the blanks" step that runs after this initial pull, not a separate starting point.

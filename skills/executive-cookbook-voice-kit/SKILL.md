@@ -19,7 +19,27 @@ Before doing anything else, check whether the owner already has a profile file. 
 - If none exists, create one in the owner's project folder (ask where, if no folder is connected or obvious) with the structure in Section 2b below, and start filling it via Section 1 or Calibration Mode (Section 7).
 - Never paste the profile file's full contents into this skill file, into a chat reply meant to be sent externally, or into any other owner's profile file.
 
-## 1. Choose the smallest useful starting source
+## 1. Default onboarding: offer to read past session history first
+
+Before asking the owner to go find a sample, check whether this environment can list and read the owner's own past local sessions (tools like `list_sessions` / `read_transcript`, or an equivalent). When that's available, offer it first, it's almost always faster for the owner than hunting down a transcript, and unlike scraping an inbox or someone else's posts, it's entirely the owner's own words already sitting on their own machine.
+
+Ask exactly:
+
+> I can look at your past conversations with me on this computer to get a first real picture of how you write, that's usually faster than finding a sample. Want me to do that, or would you rather start from something specific (a YouTube talk, some posts, an email)?
+
+If yes:
+
+1. List the available past sessions by name only, and show the owner that list before reading any content, so they can flag any to skip (a session touching a legal matter, health, finances, or another person's private situation, for instance).
+2. Read only the sessions the owner didn't flag. Extract only the owner's own turns, never the assistant's replies, and never a third party's words that might appear inside a transcript (a quoted email, a text thread, someone else's writing pulled in during the session).
+3. Skip anything that's clearly about a third party's sensitive or private situation, even if it's phrased in the owner's own words, when in doubt, leave it out and ask rather than including it.
+4. Group what's left into sources the way Section 2 describes, labeled by register and topic. Don't blend a terse one-line command with a polished external draft into one "sample," they're different evidence.
+5. Note in the profile file that this register, typed instructions to an AI assistant, tends to run more casual and typo-heavy than anything the owner sends externally (see the red-flag pass, Section 5). That looseness is evidence of register, not vocabulary to reuse in outward-facing drafts.
+
+This is a starting point, not a finished picture. Treat Calibration Mode (Section 7) as how the owner fills in whatever this first pull left thin, a real public post, a second talk on a different topic, whatever the profile file's Gaps section flags as weak.
+
+If the owner says no, or session history tools aren't available in this environment, fall back to the source menu below.
+
+## 1b. Or pick a specific starting source
 
 Ask exactly:
 
@@ -148,7 +168,8 @@ For each red flag, identify the sentence, the flag, and the rewrite. Use the app
 ## 6. Hold the boundary
 
 - Do not ask for or inspect an inbox, drive, full archive, passwords, or private messages.
-- Do not use other people's writing as the owner's samples.
+- Do not read a past session's content without first showing the owner the list of sessions and letting them exclude any before reading.
+- Do not use other people's writing as the owner's samples, including a third party's words that happen to appear inside the owner's own session transcript.
 - Do not copy sample sentences, invent facts, or claim an exact voice clone.
 - Do not use every sample for every task or use stale samples that no longer represent the owner.
 - Do not send, publish, submit, spend money, or change an account.
@@ -158,7 +179,7 @@ Deliver the approved Voice Kit by writing or updating the owner's profile file i
 
 ## 7. Calibration Mode (say "let's calibrate" or "keep calibrating" to run this)
 
-A repeatable, on-demand way to grow an owner's profile file instead of only catching corrections by accident. Works for any owner; nothing here is specific to one person.
+A repeatable, on-demand way to grow an owner's profile file instead of only catching corrections by accident. Works for any owner; nothing here is specific to one person. This is the "fill in the blanks" step after the initial pull in Section 1, whether that pull was from past sessions or a specific source, use this to add whatever the profile file's Gaps section still flags as thin.
 
 Each calibration round:
 
