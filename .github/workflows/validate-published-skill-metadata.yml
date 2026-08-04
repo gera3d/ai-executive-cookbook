@@ -1,0 +1,35 @@
+name: Validate published Skill metadata
+
+on:
+  pull_request:
+    paths:
+      - 'skills/**'
+      - 'version.json'
+      - 'CHANGELOG.md'
+      - 'scripts/validate-published-skill-metadata.mjs'
+      - '.github/workflows/validate-published-skill-metadata.yml'
+  push:
+    branches:
+      - master
+    paths:
+      - 'skills/**'
+      - 'version.json'
+      - 'CHANGELOG.md'
+      - 'scripts/validate-published-skill-metadata.mjs'
+      - '.github/workflows/validate-published-skill-metadata.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    name: Validate source version, Skill, and changelog
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - run: node scripts/validate-published-skill-metadata.mjs
