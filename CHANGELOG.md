@@ -6,6 +6,16 @@ Format: date, which skill(s), what changed, why.
 
 ## 2026-08-03
 
+**`executive-cookbook-voice-kit`: released the current fast-first-draft method as the canonical source.** Replaced the older profile-first workflow with the version currently explained on the CookBook site: one real sample plus the current job produces a draft and visible pattern notes before any setup work.
+
+- Kept the mechanism portable: the shared Skill never contains an owner's samples or corrections.
+- Made persistence explicit: the Skill offers a private Corpus for repeat work and writes to it only after owner approval.
+- Kept the public-page intake path narrow: pasted or linked samples, or a named public owner page when a connected browser is already available.
+- Removed the old mandatory Author Writing Sheet, full profile setup, session-history intake, and automatic profile-file writes from the canonical source.
+- Established this repository as the one-way source for the website's public Voice Kit install link.
+
+## 2026-08-03
+
 **Repo created, scoped to one skill for now.** Started with just `executive-cookbook-voice-kit`, kept the repo narrow rather than syncing every skill on the local machine. More cookbook skills join here, renamed to the `executive-cookbook-` prefix, when they're specifically meant to be part of this CookBook.
 
 - Added: `executive-cookbook-voice-kit`

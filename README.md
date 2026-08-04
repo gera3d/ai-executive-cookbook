@@ -8,7 +8,7 @@ I run 57, a custom software company in Rohnert Park. Every skill here started as
 
 If you just want to try a skill, go straight to [why57.com/ai-execution-cookbook.html](https://why57.com/ai-execution-cookbook.html). Pick a skill marked "Available now." Copy the install instructions right off the page and paste them into your AI. You don't need this repo, git, or any setup for that.
 
-This repo is for people who want the source directly: fork it, read the full method, or watch it change over time.
+This repo is for people who want the source directly: fork it, read the full method, or watch it change over time. The portable Skill files here are canonical; the website explains and links to the tested release.
 
 ## Naming convention
 
@@ -26,12 +26,12 @@ This table should always match the website. If a skill says "Available now" on w
 
 1. Fork or clone this repo.
 2. Copy the folder for the skill you want, `skills/executive-cookbook-voice-kit`, into wherever your AI environment loads skills from.
-3. Point it at your own data. A skill that needs your own input, a writing sample, a client list, will tell you exactly where that file goes. It never goes inside the skill folder itself.
+3. Point it at your own data. Voice Kit can work from one sample in the current conversation. For repeat work, it asks before creating or updating a private Corpus file in your own project folder. Your samples never go inside the shared skill folder.
 4. Run it. Read the skill's own review gates first, every skill here stops and asks before it sends, publishes, or spends anything on your behalf.
 
 ## Where this works
 
-Every skill here is one plain `SKILL.md` file, no extra dependencies. That format works in Claude and Claude Code, OpenAI Codex, Gemini CLI, Google Antigravity, and GitHub Copilot. The [platform compatibility section](https://why57.com/ai-execution-cookbook.html#where-to-use-them) on the site links the exact docs for each one, and I re-check that list against the current official docs so it doesn't go stale.
+Every skill here is one plain `SKILL.md` file, no extra dependencies. That format works in Claude and Claude Code, OpenAI Codex, Gemini CLI, Google Antigravity, and GitHub Copilot. The [platform compatibility section](https://why57.com/ai-execution-cookbook.html#platforms) on the site links the exact docs for each one.
 
 ## What never goes in this repo
 

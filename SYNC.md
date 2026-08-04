@@ -7,10 +7,10 @@ local skills (this computer, or any computer)
         │  improve the SKILL.md mechanism
         │  (calibrating your own data stops here, see Step 1)
         ▼
-this repo (GitHub): source of truth, forkable
-        │  status changes here first
+this repo (GitHub): canonical, forkable source
+        │  release link changes after a tested source commit
         ▼
-why57.com/ai-execution-cookbook.html: the public breakdown + install path
+why57.com/ai-execution-cookbook.html: public recipe + install path
 ```
 
 ## Step 1: improve locally, and know which kind of change you're making
@@ -28,8 +28,8 @@ Each time a skill changes enough to be worth syncing:
 
 1. Copy the updated `SKILL.md` (and any supporting files) into `skills/executive-cookbook-<name>/` in this repo. If it's a new skill joining the CookBook, rename it to the `executive-cookbook-` prefix as part of the sync, not before.
 2. Add a dated entry to `CHANGELOG.md`: what changed, why, and whether it's a fix, a new capability, or a full rewrite.
-3. Commit with a message that matches the changelog entry.
-4. Push.
+3. Commit with a message that matches the changelog entry and push this repository.
+4. Update the WHY57 recipe page to use this repository's raw `SKILL.md` URL. Do not independently edit a second public source copy there.
 
 A reasonable commit message shape: `executive-cookbook-voice-kit: generalize Calibration Mode, split owner data out of the skill file`.
 
@@ -44,24 +44,12 @@ The website's "Available now / Coming next / In development" status should only 
 - Client-specific or org-specific skills (e.g. an outreach skill hardcoded to one company's buyer list). Those stay private, forked privately if needed.
 - A skill that isn't actually part of the CookBook. Keep this repo scoped to `executive-cookbook-*` skills only, not everything on the local machine.
 
-## Setting this up the first time
+## Repository connection
 
-This repo doesn't have a GitHub remote yet. To create one:
+The canonical repository is [gera3d/ai-executive-cookbook](https://github.com/gera3d/ai-executive-cookbook), with `origin/master` tracking the published source. The public Voice Kit install path is:
 
-```bash
-cd ai-executive-cookbook
-git init
-git add .
-git commit -m "Initial sync: executive-cookbook-voice-kit"
-gh repo create ai-executive-cookbook --public --source=. --remote=origin --push
+```text
+https://raw.githubusercontent.com/gera3d/ai-executive-cookbook/master/skills/executive-cookbook-voice-kit/SKILL.md
 ```
 
-(`gh repo create` needs the GitHub CLI authenticated: `gh auth login`, once, on whichever computer does the first push. After that, `git push` from any computer with commit access works the same way.)
-
-If you'd rather not use the `gh` CLI: create an empty repo on github.com first, then
-
-```bash
-git remote add origin https://github.com/<your-username>/ai-executive-cookbook.git
-git branch -M main
-git push -u origin main
-```
+Use this repository for portable Skill changes. Use the WHY57 repository for the recipe, signup, and website presentation.
