@@ -4,7 +4,6 @@ import path from 'node:path';
 const root = process.cwd();
 const errors = [];
 const fail = (message) => errors.push(message);
-const escapeRegExp = (value) => value.replace(/[.*+?^${}()|[]\]/g, '\\$&');
 const read = (relativePath) => fs.readFileSync(path.join(root, relativePath), 'utf8');
 
 let manifest;
@@ -54,8 +53,7 @@ for (const skill of manifest?.skills || []) {
   if (field('name') !== skill.name) fail(`${label}: frontmatter name must match version.json.`);
   if (field('version') !== skill.version) fail(`${label}: frontmatter version must match version.json.`);
 
-  const releaseReference = new RegExp(`\\`${escapeRegExp(skill.name)}\\`\\s+v${escapeRegExp(skill.version)}`);
-  if (!releaseReference.test(changelog)) {
+  if (!changelog.includes(`\`${skill.name}\` v${skill.version}`)) {
     fail(`${label}: CHANGELOG.md needs an entry for v${skill.version}.`);
   }
 }
