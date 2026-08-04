@@ -16,11 +16,13 @@ Every skill here is named `executive-cookbook-<name>`, so it won't collide with 
 
 ## Status
 
-| Skill | Status | Folder |
-|---|---|---|
-| Voice Kit | Available now | [`skills/executive-cookbook-voice-kit`](skills/executive-cookbook-voice-kit) |
+| Skill | Version | Status | Folder |
+|---|---|---|---|
+| Voice Kit | 2.0.0 | Available now | [`skills/executive-cookbook-voice-kit`](skills/executive-cookbook-voice-kit) |
 
 This table should always match the website. If a skill says "Available now" on why57.com, it's ready here too. If it's not ready on the site, the code might exist in this repo, but treat it as unfinished until the site says otherwise.
+
+The version number and one-line summary for each skill also live in [`version.json`](version.json) at the repo root, machine-readable, so the website (or anything else) can display "current version" and "what changed" without anyone copying text by hand. See `SYNC.md` for how that's meant to be consumed.
 
 ## How to install a skill yourself
 

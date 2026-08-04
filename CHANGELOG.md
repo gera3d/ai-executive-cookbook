@@ -4,6 +4,23 @@ All notable changes to the skills in this repo. One entry per sync from the loca
 
 Format: date, which skill(s), what changed, why.
 
+## 2026-08-04
+
+**`executive-cookbook-voice-kit` v2.0.0: reconciled two versions that had diverged, then optimized.** Two different sessions ended up editing this repo the same evening, one on this computer (staging), one that pushed straight to GitHub. Rather than pick a winner, merged the good parts of both and cut what neither actually needed:
+
+Kept:
+- Calibration Mode, unchanged in spirit: ask for a sample, draft a test against the weakest spot, ask directly if it landed, log the correction, offer another round.
+- The owner's-own-Corpus separation: this file is mechanism only, samples and corrections live in the owner's own file, never here.
+- The "just go look" option (read a page the owner names as their own, if a connected browser is already available) and the "starting source, not training data" framing for past-conversation intake, both real improvements from the GitHub-side edit.
+- The draft-first philosophy: one sample is enough, don't run an intake interview, draft immediately.
+
+Cut:
+- The YouTube Studio transcript-recovery walkthrough (the JS polling snippet, the "Discard changes" dialog steps). Real, tested procedure, but overkill for what this skill needs to say, an AI running this skill can figure out a stuck transcript panel without a scripted playbook baked into every install.
+- The itemized privacy/session-history steps (show the list first, exclude flagged sessions, redact third-party names, never open an inbox). Replaced with one line: what's appropriate to read or repeat is a judgment call for the harness this skill runs in, not something this file needs to re-litigate. The harness-level protections (consent flows, tool permissions) were already doing this work; spelling it out again here just added length without adding safety.
+- The formal Author Writing Sheet approval step and the baseline-vs-Kit scoring exercise. Useful once, as a one-time evaluation; not something every draft needs to reenact.
+
+**Versioning established.** Added `version.json` at the repo root and a `version` field in each skill's frontmatter. This is what a site or any other consumer should read to show "current version" and "what changed," instead of copying skill text by hand. See the Publishing section in `SYNC.md`.
+
 ## 2026-08-03
 
 **`executive-cookbook-voice-kit`: restored an owner-approved past-conversation intake.** The first Voice Kit run now offers selected prior conversations when the environment actually exposes session history. It shows the owner the titles first, reads only messages the owner wrote from the conversations they select, and treats them as a private source—not model training. This restores the useful onboarding path without opening an inbox, archive, or unselected private material.

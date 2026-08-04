@@ -3,15 +3,20 @@
 How a skill moves from "I improved it on this computer" to "it's live on why57.com."
 
 ```
-local skills (this computer, or any computer)
+local skills (this computer, or any computer) — STAGING
         │  improve the SKILL.md mechanism
         │  (calibrating your own data stops here, see Step 1)
         ▼
-this repo (GitHub): canonical, forkable source
-        │  release link changes after a tested source commit
+this repo (GitHub) — PUBLISHED
+        │  a commit here with a version bump is a release
         ▼
-why57.com/ai-execution-cookbook.html: public recipe + install path
+why57.com/ai-execution-cookbook.html — PUBLIC
+        │  fetches version.json + the raw SKILL.md, doesn't hold its own copy
+        ▼
+whoever reads the site sees the current published version
 ```
+
+The skill running on this computer is the staging copy: where you calibrate, test changes, and decide something's actually ready. A commit to this repo is what makes a version published. The website should never hold its own independent copy of a skill's text, it reads this repo's `version.json` and raw `SKILL.md` at request time (see Publishing, below), so there's exactly one place to update, not three.
 
 ## Step 1: improve locally, and know which kind of change you're making
 
@@ -27,11 +32,29 @@ Before syncing anything, check which one actually happened. If the only thing th
 Each time a skill changes enough to be worth syncing:
 
 1. Copy the updated `SKILL.md` (and any supporting files) into `skills/executive-cookbook-<name>/` in this repo. If it's a new skill joining the CookBook, rename it to the `executive-cookbook-` prefix as part of the sync, not before.
-2. Add a dated entry to `CHANGELOG.md`: what changed, why, and whether it's a fix, a new capability, or a full rewrite.
-3. Commit with a message that matches the changelog entry and push this repository.
-4. Update the WHY57 recipe page to use this repository's raw `SKILL.md` URL. Do not independently edit a second public source copy there.
+2. Bump the `version` field in that skill's frontmatter, and update its entry in `version.json` to match (same version number, a one-line `summary` of what changed). Use whatever version bump makes sense, patch for a wording fix, minor for a new capability, major for a restructure, this doesn't need to be strict semver, it just needs to move forward and mean something.
+3. Add a dated entry to `CHANGELOG.md`: what changed, why, and whether it's a fix, a new capability, or a full rewrite. This is the human-readable version of what `version.json`'s one-line summary compresses.
+4. Commit with a message that matches the changelog entry and push this repository.
+5. Update the WHY57 recipe page to use this repository's raw `SKILL.md` URL. Do not independently edit a second public source copy there.
 
 A reasonable commit message shape: `executive-cookbook-voice-kit: generalize Calibration Mode, split owner data out of the skill file`.
+
+## Publishing: what the website should actually fetch
+
+`version.json` at this repo's root is the machine-readable index, one entry per skill, each with `version`, `status`, `path`, `updated`, and a one-line `summary`. Raw URL:
+
+```text
+https://raw.githubusercontent.com/gera3d/ai-executive-cookbook/master/version.json
+```
+
+A site can fetch that (at build time for a static site, or client-side for something dynamic) to render "Voice Kit, v2.0.0, updated Aug 4" and the one-line summary without anyone hand-copying text into the site's own codebase. For the full skill text or the full change history, it fetches the specific paths `version.json` points at:
+
+```text
+https://raw.githubusercontent.com/gera3d/ai-executive-cookbook/master/skills/executive-cookbook-voice-kit/SKILL.md
+https://raw.githubusercontent.com/gera3d/ai-executive-cookbook/master/CHANGELOG.md
+```
+
+Wiring this into why57.com itself is a change to the `why57` site repo, not this one, and hasn't been done yet as of this entry. Until it is, treat anything the live site currently shows about a skill's version or content as unverified against this repo.
 
 ## Step 3: update the website's status, only when a skill actually clears the release bar
 
