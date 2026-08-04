@@ -6,6 +6,10 @@ Format: date, which skill(s), what changed, why.
 
 ## 2026-08-03
 
+**`executive-cookbook-voice-kit`: restored an owner-approved past-conversation intake.** The first Voice Kit run now offers selected prior conversations when the environment actually exposes session history. It shows the owner the titles first, reads only messages the owner wrote from the conversations they select, and treats them as a private source—not model training. This restores the useful onboarding path without opening an inbox, archive, or unselected private material.
+
+## 2026-08-03
+
 **`executive-cookbook-voice-kit`: released the current fast-first-draft method as the canonical source.** Replaced the older profile-first workflow with the version currently explained on the CookBook site: one real sample plus the current job produces a draft and visible pattern notes before any setup work.
 
 - Kept the mechanism portable: the shared Skill never contains an owner's samples or corrections.

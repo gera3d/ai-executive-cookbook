@@ -1,6 +1,6 @@
 ---
 name: executive-cookbook-voice-kit
-description: "Draft writing that sounds like the owner from real writing or speech they share, link, or authorize from a named public page. Use when an owner wants a first draft of an email, post, or explanation that starts from their actual words, with visible pattern notes and owner feedback. Draft immediately from one sample and the current job; never read a full inbox or archive, send, publish, or change an account."
+description: "Draft writing that sounds like the owner from real writing or speech they share, link, authorize from a named public page, or select from past conversations when session history is available. Use when an owner wants an email, post, or explanation to start from their actual words, with visible pattern notes and owner feedback. On first use, offer a guarded choice between selected past messages, a current sample, or drafting now; never read a full inbox or archive, send, publish, or change an account."
 ---
 
 # Voice Kit
@@ -11,9 +11,24 @@ Make the model write like a specific person, not like generic AI. Give it real s
 
 **The one idea that matters:** abstract rules such as “be direct” produce AI-sounding output because the model invents phrasing that satisfies the rule. Keep the real sample text on hand and check any notably punchy line against it. Everything below applies that one mechanism.
 
+## Start a new Voice Kit with the source the owner prefers
+
+Before the first personal draft, when this environment can list and read the owner’s past conversations, offer this exact choice unless the owner has said to draft immediately:
+
+> I can start from one sample you give me, or build a better baseline from selected past conversations. I’ll show you the conversation list first, read only messages you wrote from the ones you choose, and keep the source private. Which do you want?
+
+If the owner chooses past conversations:
+
+1. List only the available conversation titles and dates. Do not read content until the owner selects the conversations to use.
+2. Read only the owner’s own messages from the selected conversations. Ignore assistant replies, pasted third-party writing, and material about someone else’s sensitive situation. If a conversation is ambiguous, leave it out.
+3. Treat those messages as a starting source, not model training: identify a few observable patterns and state what register they represent. The owner can correct or remove any pattern.
+4. Draft the current job, then offer an owner-approved private Corpus for the selected source and later corrections.
+
+If session history is unavailable, say so plainly. Do not imply that it was searched. Offer the current-sample path instead.
+
 ## Draft first from one real sample
 
-1. **Take what the owner gives you immediately.** One sample is enough to start: a link, a doc, a pasted email, a transcript, or a paragraph. Do not ask for more sources before drafting. If more would sharpen the result, mention that once after the first draft.
+1. **Take what the owner gives you immediately.** After the first-use source choice, one sample is enough to start: a link, a doc, a pasted email, a transcript, or a paragraph. Do not ask for more sources before drafting. If more would sharpen the result, mention that once after the first draft.
 2. **Draft from the current request.** Most requests already state the audience, channel, and topic. Do not run a separate intake interview. Ask one direct question only when a fact needed for the draft is genuinely missing.
 3. **Show pattern notes beside the draft.** Pull out a few real, observable patterns from the sample: a verbal tic, intensifier, or structural move. Make them visible so the owner can correct what is off.
 4. **State confidence in one line.** If the call rests on one sample, say so plainly and treat word-choice judgments as provisional.
