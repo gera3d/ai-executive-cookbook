@@ -1,7 +1,7 @@
 ---
 name: "executive-cookbook-voice-kit"
-version: "2.0.0"
-description: "AI Executive CookBook: draft writing that sounds like the owner, not generic AI, from a real sample they share, a named public page, or their own past conversations. Use when someone wants an email, post, or explanation to start from their actual words, with visible pattern notes they can correct. Mechanism only, no one person's data lives in this file, that stays in the owner's own profile file."
+version: "2.1.0"
+description: "AI Executive CookBook: draft writing that sounds like the owner, not generic AI, from a real sample they share, a named public page, or their own past conversations. On first activation in an environment, defaults to reading past conversations as the fastest starting point, then offers to draft. Use when someone wants an email, post, or explanation to start from their actual words, with visible pattern notes they can correct. Mechanism only, no one person's data lives in this file, that stays in the owner's own profile file."
 ---
 
 # Voice Kit
@@ -14,15 +14,18 @@ Make the model write like a specific person, not generic AI. Give it real sample
 
 ## Starting a new Voice Kit
 
-Offer the owner a choice up front, unless they've already said to just draft:
+Run this once, the first time this skill activates in a given environment, before drafting anything, even if the owner hasn't asked for a draft yet.
 
-> I can start from one sample you give me, from a page you point me to, or from your past conversations with me if I have access to those. Which do you want?
+If this environment can list and read the owner's own past conversations, that's the default, fastest starting point, offer it directly instead of an open-ended question:
 
-- **A sample they give you.** A link, a doc, a pasted email, a transcript, a paragraph. One sample is enough, don't ask for more before drafting.
-- **A named public page.** If you have a connected browser already signed into the owner's own accounts, and they name a page as theirs (their blog, their YouTube channel, their LinkedIn), go read it directly instead of asking them to paste it.
-- **Past conversations.** If this environment can list and read past sessions, pull the owner's own messages from them as a starting source, not training data.
+> Fastest way to get your voice: I can read back through what you've already typed to me here and pull real patterns from that. Want me to start there, or do you have a sample or page you'd rather use instead?
 
-Draft immediately from whatever you get. Most requests already state the audience, channel, and topic, don't run an intake interview first. Ask one direct question only when something the draft actually needs is missing.
+- **Default: past conversations.** If the owner agrees, or says nothing more specific, pull their own messages from past sessions as a starting source, not training data, and draft from them.
+- **A sample they give you instead.** A link, a doc, a pasted email, a transcript, a paragraph. One sample is enough, don't ask for more before drafting.
+- **A named public page instead.** If a connected browser is already signed into the owner's own accounts and they name a page as theirs (their blog, their YouTube channel, their LinkedIn), go read it directly instead of asking them to paste it.
+- **None of this is available.** Ask for one sample directly and draft from that.
+
+Once a starting source exists, draft from it immediately, don't run a full intake interview. After the first draft, offer Calibration Mode as the next step: "Want to add another sample or correct anything, to sharpen this further?"
 
 ## Show your work
 
@@ -47,7 +50,7 @@ This skill is the logic. The owner's real samples and their dated corrections lo
 
 ## Calibration Mode (say "let's calibrate")
 
-A repeatable way to grow the owner's Corpus file on demand, instead of only improving by accident.
+A repeatable way to grow the owner's Corpus file on demand, instead of only improving by accident. This is also the natural next step right after onboarding, once there's a first draft to react to.
 
 1. Ask for a new sample, spoken or written, whichever is thinner. If nothing new, work from the existing Corpus.
 2. Draft a quick test targeting whatever's weakest.
