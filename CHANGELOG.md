@@ -4,6 +4,12 @@ All notable changes to the skills in this repo. One entry per sync from the loca
 
 Format: date, which skill(s), what changed, why.
 
+## 2026-08-04 (2)
+
+**`executive-cookbook-voice-kit` v2.1.0: restored proactive default onboarding.** Found by testing a fresh install on a second computer: pointing an AI at the raw SKILL.md and asking it to install and read the file produced a summary of what the skill would do, not an actual onboarding start. The v2.0.0 "Starting a new Voice Kit" section had flattened the three intake paths into a neutral three-way question the skill only asked once someone requested a draft, losing the "just start automatically" behavior from an earlier version.
+
+Fixed: "Starting a new Voice Kit" now runs once per environment, before any draft is requested, and defaults to offering past-conversation history first (the path that needs nothing from the owner but a yes) instead of posing an open-ended menu. The sample-and-named-page paths are still there as explicit alternatives. Calibration Mode is now framed as the explicit next step right after the first draft, closing the loop the user asked for: onboard from history first, then offer to add more sources.
+
 ## 2026-08-04
 
 **`executive-cookbook-voice-kit` v2.0.0: reconciled two versions that had diverged, then optimized.** Two different sessions ended up editing this repo the same evening, one on this computer (staging), one that pushed straight to GitHub. Rather than pick a winner, merged the good parts of both and cut what neither actually needed:

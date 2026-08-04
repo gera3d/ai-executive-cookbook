@@ -2,11 +2,11 @@
   "skills": [
     {
       "name": "executive-cookbook-voice-kit",
-      "version": "2.0.0",
+      "version": "2.1.0",
       "status": "Available now",
       "path": "skills/executive-cookbook-voice-kit/SKILL.md",
       "updated": "2026-08-04",
-      "summary": "Merged two versions that had diverged (a local staging copy and a separately-edited GitHub copy) into one optimized skill. Kept Calibration Mode, the owner-Corpus separation, and the 'just go look' named-page browsing option. Dropped the YouTube Studio transcript-recovery walkthrough and the itemized session-history/privacy steps, both now left to the harness the skill runs in rather than spelled out here."
+      "summary": "Restored proactive onboarding: on first activation in an environment, the skill now defaults to offering to read past conversations as the fastest starting point, instead of waiting to be asked or just summarizing itself on install."
     }
   ]
 }
