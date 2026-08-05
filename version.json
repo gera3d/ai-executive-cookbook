@@ -7,6 +7,14 @@
       "path": "skills/executive-cookbook-voice-kit/SKILL.md",
       "updated": "2026-08-04",
       "summary": "Restored proactive onboarding: on first activation in an environment, the skill now defaults to offering to read past conversations as the fastest starting point, instead of waiting to be asked or just summarizing itself on install."
+    },
+    {
+      "name": "executive-cookbook-relationship-map",
+      "version": "1.0.0",
+      "status": "Available now",
+      "path": "skills/executive-cookbook-relationship-map/SKILL.md",
+      "updated": "2026-08-04",
+      "summary": "Added an evidence-first relationship review that recommends the right focused scan before considering a draft."
     }
   ]
 }

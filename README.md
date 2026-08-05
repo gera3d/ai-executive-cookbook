@@ -18,6 +18,7 @@ Every skill here is named `executive-cookbook-<name>`, so it won't collide with 
 
 | Skill | Version | Status | Folder |
 |---|---|---|---|
+| Relationship Map | 1.0.0 | Available now | [`skills/executive-cookbook-relationship-map`](skills/executive-cookbook-relationship-map) |
 | Voice Kit | 2.1.0 | Available now | [`skills/executive-cookbook-voice-kit`](skills/executive-cookbook-voice-kit) |
 
 This table should always match the website. If a skill says "Available now" on why57.com, it's ready here too. If it's not ready on the site, the code might exist in this repo, but treat it as unfinished until the site says otherwise.

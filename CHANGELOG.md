@@ -4,7 +4,11 @@ All notable changes to the skills in this repo. One entry per sync from the loca
 
 Format: date, which skill(s), what changed, why.
 
-## 2026-08-04 (2)
+## 2026-08-04 (3)
+
+**`executive-cookbook-relationship-map` v1.0.0: added the first canonical release.** This Skill turns a deliberately small set of relationship threads, one named Follow Up label, or a short relationship list into an evidence-backed review map.
+
+It starts by recommending the scan that fits the job: a deliberate Follow Up label capped at 25 threads by default, a 10-12-thread project reconnect set when there is a concrete update, or a smaller named-account set when the goal is an introduction. It ranks only evidence-supported candidates and stops at owner review before any draft.
 
 **`executive-cookbook-voice-kit` v2.1.0: restored proactive default onboarding.** Found by testing a fresh install on a second computer: pointing an AI at the raw SKILL.md and asking it to install and read the file produced a summary of what the skill would do, not an actual onboarding start. The v2.0.0 "Starting a new Voice Kit" section had flattened the three intake paths into a neutral three-way question the skill only asked once someone requested a draft, losing the "just start automatically" behavior from an earlier version.
 
